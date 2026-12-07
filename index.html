@@ -25,7 +25,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-top: 100px;
+            padding-top: 100px; /* Espacio para la barra de navegación */
             overflow-x: hidden;
         }
 
@@ -296,7 +296,7 @@
             color: #4cd964;
         }
 
-        /* --- SECCIONES --- */
+        /* --- SECCIONES GENERALES --- */
         .seccion {
             width: 100%;
             display: none; 
@@ -304,70 +304,42 @@
             align-items: center;
         }
 
-        /* ESTILO PARA COMPUTADORA */
+        /* --- SECCIÓN DE INICIO --- */
         #inicio {
             display: flex;
-            height: calc(100vh - 100px);
-            padding: 0 20px;
+            height: calc(100vh - 100px); /* Ocupa toda la pantalla menos el menú */
+            width: 100%;
+            padding: 0; /* Quitamos el padding para que llegue a los bordes */
             position: relative;
+            justify-content: center;
+            align-items: center;
         }
 
+        /* Hacemos que la imagen de inicio se adapte perfectamente a la pantalla */
         #inicio img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Llena toda la pantalla */
+            border-radius: 20px; /* Bordes redondeados */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             max-width: 100%;
             max-height: 100%;
-            object-fit: contain;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        /* Imagen específica para computadora (visible por defecto) */
-        .img-computadora {
-            display: block;
-        }
-        /* Imagen específica para celular (oculta por defecto) */
-        .img-celular {
-            display: none;
-        }
+        .img-computadora { display: block; }
+        .img-celular { display: none; }
 
-        /* --- ZONAS CLICKEABLES SOBRE LAS IMÁGENES (POSICIÓN GENERAL) --- */
+        /* --- ZONAS CLICKEABLES (Ajustadas) --- */
         .zona-click {
             position: absolute;
             cursor: pointer;
             z-index: 10;
-            /* border: 2px dashed red; */ /* Descomenta para ver las zonas */
         }
 
-        /* BOTÓN "COMENZAR" (verde grande, centro-izquierda) */
-        .zona-comenzar {
-            bottom: 38%;
-            left: 20%;
-            width: 18%;
-            height: 8%;
-        }
-
-        /* BOTÓN "APRENDE" (recuadro verde, abajo izquierda) */
-        .zona-aprende {
-            bottom: 8%;
-            left: 26%;
-            width: 16%;
-            height: 12%;
-        }
-
-        /* BOTÓN "JUEGA" (recuadro azul, al lado del verde) */
-        .zona-juega {
-            bottom: 8%;
-            left: 44%;
-            width: 16%;
-            height: 12%;
-        }
-
-        /* BOTÓN "EXPLORA" (recuadro amarillo/naranja, abajo derecha) - MOVIDO MÁS A LA IZQUIERDA */
-        .zona-explora {
-            bottom: 8%;
-            left: 56%;
-            width: 16%;
-            height: 12%;
-        }
+        .zona-comenzar { bottom: 38%; left: 20%; width: 18%; height: 8%; }
+        .zona-aprende { bottom: 8%; left: 26%; width: 16%; height: 12%; }
+        .zona-juega { bottom: 8%; left: 44%; width: 16%; height: 12%; }
+        .zona-explora { bottom: 8%; left: 56%; width: 16%; height: 12%; }
 
         /* --- SECCIÓN APRENDE JUGANDO --- */
         #aprende-jugando {
@@ -375,26 +347,32 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: calc(100vh - 100px);
-            padding: 20px;
+            height: calc(100vh - 100px);
+            width: 100%;
+            padding: 0;
             position: relative;
+            background-color: #0d1f22; /* Fondo oscuro para que no se vea raro */
         }
 
+        /* Contenedor para que la imagen de la misión ocupe toda la pantalla */
         .contenedor-mision {
             position: relative;
             width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .contenedor-mision img {
             width: 100%;
+            height: 100%;
+            object-fit: cover; /* Llena la pantalla como en tu foto 3 */
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 4px solid #4cd964;
-            display: block;
+            border: none;
         }
 
+        /* Botón flotante sobre la imagen */
         .btn-jugar {
             position: absolute;
             bottom: 10%;
@@ -421,12 +399,13 @@
             box-shadow: 0 4px 0 #b89b00;
         }
 
+        /* Contenedor del juego */
         #contenedor-juego {
             display: none; 
             width: 100%; 
-            max-width: 900px; 
-            height: 80vh;
-            margin-top: 20px;
+            height: 100%; 
+            margin: 0;
+            padding: 0;
         }
 
         #iframe-juego {
@@ -434,16 +413,17 @@
             height: 100%; 
             border: none; 
             border-radius: 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
             background-color: #eaf6ea;
         }
 
+        /* --- CONTENIDO DE TEXTO (Secciones de info) --- */
         .content-section {
             width: 90%;
             max-width: 1000px;
             color: white;
             animation: fadeIn 0.5s ease-in-out;
             padding-bottom: 50px;
+            margin-top: 20px;
         }
 
         @keyframes fadeIn {
@@ -479,9 +459,7 @@
             text-shadow: 1px 1px 0 #000;
         }
 
-        .article-text h3:first-child {
-            margin-top: 0;
-        }
+        .article-text h3:first-child { margin-top: 0; }
 
         .article-text p {
             font-size: 1.05rem;
@@ -491,11 +469,7 @@
             text-align: justify;
         }
 
-        .article-text ul {
-            list-style: none;
-            padding-left: 0;
-            margin-bottom: 20px;
-        }
+        .article-text ul { list-style: none; padding-left: 0; margin-bottom: 20px; }
 
         .article-text ul li {
             font-size: 1.05rem;
@@ -514,16 +488,9 @@
             font-size: 1.2rem;
         }
 
-        .article-text strong {
-            color: #8ce563;
-        }
+        .article-text strong { color: #8ce563; }
 
-        .links-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
+        .links-container { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
 
         .link-btn {
             display: inline-block;
@@ -544,7 +511,6 @@
             box-shadow: 4px 4px 0 #000;
         }
 
-        /* --- ESTILOS PARA LA TABLA COMPARATIVA --- */
         .tabla-comparativa {
             width: 100%;
             border-collapse: collapse;
@@ -572,17 +538,9 @@
             font-size: 0.95rem;
         }
 
-        .tabla-comparativa tr:hover {
-            background-color: rgba(76, 217, 100, 0.1);
-        }
+        .tabla-comparativa tr:hover { background-color: rgba(76, 217, 100, 0.1); }
 
-        /* --- ESTILOS PARA LA SECCIÓN DE IMPORTANCIA --- */
-        .importancia-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-            margin-bottom: 30px;
-        }
+        .importancia-grid { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 30px; }
 
         .importancia-card {
             background-color: rgba(0, 0, 0, 0.7);
@@ -594,43 +552,20 @@
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .importancia-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(76, 217, 100, 0.4);
-        }
+        .importancia-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(76, 217, 100, 0.4); }
 
-        .importancia-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 3px solid #4cd964;
-        }
+        .importancia-card img { width: 100%; height: 200px; object-fit: cover; border-bottom: 3px solid #4cd964; }
 
-        .importancia-card-content {
-            padding: 25px;
-        }
+        .importancia-card-content { padding: 25px; }
 
-        .importancia-card-content h3 {
-            margin-top: 0;
-            font-size: 1.5rem;
-        }
+        .importancia-card-content h3 { margin-top: 0; font-size: 1.5rem; }
 
         @media (min-width: 768px) {
-            .importancia-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .importancia-grid .full-width {
-                grid-column: 1 / -1;
-            }
+            .importancia-grid { grid-template-columns: 1fr 1fr; }
+            .importancia-grid .full-width { grid-column: 1 / -1; }
         }
 
-        /* --- ESTILOS PARA DATOS CURIOSOS --- */
-        .curiosos-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-            margin-bottom: 30px;
-        }
+        .curiosos-grid { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 30px; }
 
         .curioso-card {
             background-color: rgba(0, 0, 0, 0.7);
@@ -640,87 +575,34 @@
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .curioso-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(76, 217, 100, 0.4);
-        }
+        .curioso-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(76, 217, 100, 0.4); }
 
-        .curioso-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-bottom: 3px solid #4cd964;
-        }
+        .curioso-card img { width: 100%; height: 180px; object-fit: cover; border-bottom: 3px solid #4cd964; }
 
-        .curioso-card-content {
-            padding: 20px;
-        }
+        .curioso-card-content { padding: 20px; }
 
-        .curioso-card-content h4 {
-            font-size: 1.2rem;
-            color: #8ce563;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .curioso-card-content h4 { font-size: 1.2rem; color: #8ce563; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 
-        .curioso-card-content p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #e0e0e0;
-            text-align: justify;
-        }
+        .curioso-card-content p { font-size: 0.95rem; line-height: 1.6; color: #e0e0e0; text-align: justify; }
 
-        .timeline-container {
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-            padding: 30px;
-            border: 2px solid #4cd964;
-            margin-top: 20px;
-        }
+        .timeline-container { background: rgba(0, 0, 0, 0.7); border-radius: 20px; padding: 30px; border: 2px solid #4cd964; margin-top: 20px; }
 
-        .timeline-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px dashed rgba(76, 217, 100, 0.3);
-        }
+        .timeline-item { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px dashed rgba(76, 217, 100, 0.3); }
 
-        .timeline-item:last-child {
-            border-bottom: none;
-        }
+        .timeline-item:last-child { border-bottom: none; }
 
-        .timeline-icon {
-            font-size: 1.8rem;
-            width: 40px;
-            text-align: center;
-        }
+        .timeline-icon { font-size: 1.8rem; width: 40px; text-align: center; }
 
-        .timeline-text {
-            flex-grow: 1;
-            font-size: 1rem;
-            color: #e0e0e0;
-        }
+        .timeline-text { flex-grow: 1; font-size: 1rem; color: #e0e0e0; }
 
-        .timeline-time {
-            font-weight: 900;
-            color: #8ce563;
-            font-size: 1.1rem;
-            white-space: nowrap;
-        }
+        .timeline-time { font-weight: 900; color: #8ce563; font-size: 1.1rem; white-space: nowrap; }
 
         @media (min-width: 768px) {
-            .curiosos-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .curioso-card.full-width {
-                grid-column: 1 / -1;
-            }
+            .curiosos-grid { grid-template-columns: 1fr 1fr; }
+            .curioso-card.full-width { grid-column: 1 / -1; }
         }
 
-        /* --- RESPONSIVE PARA TABLETS (max-width: 1200px) --- */
+        /* --- RESPONSIVE --- */
         @media (max-width: 1200px) {
             .menu-item span { display: none; } 
             .menu-item { gap: 0; }
@@ -729,218 +611,54 @@
             .cta-button { padding: 10px; border-radius: 50%; }
             .section-title { font-size: 1.8rem; }
             .article-text { padding: 20px; }
-            #inicio { height: auto; padding: 20px; }
-            #inicio img { max-height: 70vh; }
-            
-            .tabla-comparativa th, .tabla-comparativa td {
-                padding: 8px;
-                font-size: 0.8rem;
-            }
+            .tabla-comparativa th, .tabla-comparativa td { padding: 8px; font-size: 0.8rem; }
         }
 
-        /* --- RESPONSIVE PARA CELULARES (max-width: 768px) --- */
         @media (max-width: 768px) {
-            body {
-                padding-top: 80px;
-            }
-            
-            .navbar {
-                height: 60px;
-                padding: 0 5px;
-            }
+            body { padding-top: 80px; }
+            .navbar { height: 60px; padding: 0 5px; }
+            .logo-section { width: auto; margin-left: 5px; }
+            .logo-icon { font-size: 2.2rem; }
+            .logo-text span:first-child { font-size: 0.9rem; }
+            .logo-text span:last-child { font-size: 1.3rem; }
+            .menu-item i { font-size: 1.2rem; }
+            .avatar { width: 38px; height: 38px; }
+            .score-display { font-size: 0.6rem; }
+            .content-section { width: 95%; }
+            .section-title { font-size: 1.4rem; margin-bottom: 20px; }
+            .article-text { padding: 15px; }
+            .article-text h3 { font-size: 1.3rem; }
+            .article-text p { font-size: 0.95rem; line-height: 1.6; }
+            .article-text ul li { font-size: 0.95rem; padding-left: 25px; }
+            .article-text h4 { font-size: 1.1rem; }
+            .menu-perfil { width: 260px; right: -10px; padding: 10px; }
+            .opciones-foto { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+            .opcion-foto i { font-size: 1.2rem; }
+            .importancia-card img { height: 150px; }
+            .curioso-card img { height: 140px; }
+            .importancia-card-content { padding: 15px; }
+            .curioso-card-content { padding: 15px; }
+            .tabla-comparativa { font-size: 0.75rem; }
+            .tabla-comparativa th, .tabla-comparativa td { padding: 6px; }
+            .timeline-container { padding: 15px; }
+            .timeline-item { gap: 10px; padding: 8px 0; }
+            .timeline-icon { font-size: 1.5rem; width: 30px; }
+            .timeline-text { font-size: 0.9rem; }
+            .timeline-time { font-size: 0.9rem; }
 
-            .logo-section {
-                width: auto;
-                margin-left: 5px;
-            }
+            .img-computadora { display: none !important; }
+            .img-celular { display: block !important; }
 
-            .logo-icon {
-                font-size: 2.2rem;
-            }
+            #inicio { height: calc(100vh - 80px); }
+            #aprende-jugando { height: calc(100vh - 80px); }
 
-            .logo-text span:first-child {
-                font-size: 0.9rem;
-            }
+            .btn-jugar { font-size: 1.2rem; padding: 10px 20px; bottom: 15%; border-width: 3px; }
 
-            .logo-text span:last-child {
-                font-size: 1.3rem;
-            }
-
-            .menu-item i {
-                font-size: 1.2rem;
-            }
-
-            .avatar {
-                width: 38px;
-                height: 38px;
-            }
-
-            .score-display {
-                font-size: 0.6rem;
-            }
-
-            .content-section {
-                width: 95%;
-            }
-
-            .section-title {
-                font-size: 1.4rem;
-                margin-bottom: 20px;
-            }
-
-            .article-text {
-                padding: 15px;
-            }
-
-            .article-text h3 {
-                font-size: 1.3rem;
-            }
-
-            .article-text p {
-                font-size: 0.95rem;
-                line-height: 1.6;
-            }
-
-            .article-text ul li {
-                font-size: 0.95rem;
-                padding-left: 25px;
-            }
-
-            .article-text h4 {
-                font-size: 1.1rem;
-            }
-
-            .menu-perfil {
-                width: 260px;
-                right: -10px;
-                padding: 10px;
-            }
-
-            .opciones-foto {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 6px;
-            }
-
-            .opcion-foto i {
-                font-size: 1.2rem;
-            }
-
-            .importancia-card img {
-                height: 150px;
-            }
-
-            .curioso-card img {
-                height: 140px;
-            }
-
-            .importancia-card-content {
-                padding: 15px;
-            }
-
-            .curioso-card-content {
-                padding: 15px;
-            }
-
-            .tabla-comparativa {
-                font-size: 0.75rem;
-            }
-
-            .tabla-comparativa th, .tabla-comparativa td {
-                padding: 6px;
-            }
-
-            .timeline-container {
-                padding: 15px;
-            }
-
-            .timeline-item {
-                gap: 10px;
-                padding: 8px 0;
-            }
-
-            .timeline-icon {
-                font-size: 1.5rem;
-                width: 30px;
-            }
-
-            .timeline-text {
-                font-size: 0.9rem;
-            }
-
-            .timeline-time {
-                font-size: 0.9rem;
-            }
-
-            /* --- SOLO PARA CELULAR: MOSTRAR IMAGEN DE CELULAR Y OCULTAR DE COMPUTADORA --- */
-            .img-computadora {
-                display: none !important;
-            }
-            .img-celular {
-                display: block !important;
-            }
-
-            #inicio {
-                padding: 0;
-                height: calc(100vh - 80px);
-            }
-            #inicio img {
-                max-height: 100%;
-                width: 100%;
-                object-fit: cover;
-                border-radius: 0;
-                box-shadow: none;
-            }
-
-            /* Ajustes para la sección de aprende jugando en celular */
-            .contenedor-mision img {
-                border-radius: 10px;
-                border-width: 2px;
-            }
-
-            .btn-jugar {
-                font-size: 1.2rem;
-                padding: 10px 20px;
-                bottom: 10%;
-                border-width: 3px;
-            }
-
-            #contenedor-juego {
-                height: 70vh;
-            }
-
-            /* --- AJUSTE DE ZONAS CLICKEABLES PARA CELULAR --- */
-
-            /* Botón "COMENZAR" (verde grande) -> Aprende Jugando */
-            .zona-comenzar {
-                bottom: 42%;
-                left: 8%;
-                width: 42%;
-                height: 7%;
-            }
-
-            /* Botón "APRENDE" (recuadro verde) -> ¿Qué es reciclar? */
-            .zona-aprende {
-                bottom: 10%;
-                left: 3%;
-                width: 32%;
-                height: 14%;
-            }
-
-            /* Botón "JUEGA" (recuadro azul) -> Aprende Jugando */
-            .zona-juega {
-                bottom: 10%;
-                left: 35%;
-                width: 32%;
-                height: 14%;
-            }
-
-            /* Botón "EXPLORA" (recuadro naranja) -> Datos Curiosos */
-            .zona-explora {
-                bottom: 10%;
-                left: 67%;
-                width: 32%;
-                height: 14%;
-            }
+            /* Ajuste de zonas para celular */
+            .zona-comenzar { bottom: 42%; left: 8%; width: 42%; height: 7%; }
+            .zona-aprende { bottom: 10%; left: 3%; width: 32%; height: 14%; }
+            .zona-juega { bottom: 10%; left: 35%; width: 32%; height: 14%; }
+            .zona-explora { bottom: 10%; left: 67%; width: 32%; height: 14%; }
         }
     </style>
 </head>
@@ -996,40 +714,23 @@
                 <span id="texto-puntos">Puntos: 0</span>
             </div>
             
-            <!-- AVATAR CON MENÚ DESPLEGABLE -->
             <div class="avatar" id="avatar-principal">
                 <i class="fa-solid fa-user-astronaut" style="font-size: 1.5rem; color: #0d1f22;" id="icono-avatar"></i>
                 <img src="" alt="Foto de perfil" id="foto-perfil" style="display: none;">
             </div>
 
-            <!-- MENÚ DE OPCIONES DE FOTO -->
             <div class="menu-perfil" id="menu-perfil">
                 <h4>Elige tu foto</h4>
                 <div class="opciones-foto">
-                    <div class="opcion-foto" onclick="cambiarFoto('byte.jpg.jpeg')">
-                        <img src="byte.jpg.jpeg" alt="Byte">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('chivi.jpg.jpeg')">
-                        <img src="chivi.jpg.jpeg" alt="Chivi">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('celu.jpg.jpeg')">
-                        <img src="celu.jpg.jpeg" alt="Celu">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('RICK.jpg.jpeg')">
-                        <img src="RICK.jpg.jpeg" alt="Rick">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('Piku.jpg.jpeg')">
-                        <img src="Piku.jpg.jpeg" alt="Piku">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('jack.jpg.jpeg')">
-                        <img src="jack.jpg.jpeg" alt="Jack">
-                    </div>
-                    <div class="opcion-foto" onclick="cambiarFoto('Ari.jpg.jpeg')">
-                        <img src="Ari.jpg.jpeg" alt="Ari">
-                    </div>
-                </div> <!-- ESTE CIERRE ES EL DE OPCIONES-FOTO -->
+                    <div class="opcion-foto" onclick="cambiarFoto('byte.jpg.jpeg')"><img src="byte.jpg.jpeg" alt="Byte"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('chivi.jpg.jpeg')"><img src="chivi.jpg.jpeg" alt="Chivi"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('celu.jpg.jpeg')"><img src="celu.jpg.jpeg" alt="Celu"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('RICK.jpg.jpeg')"><img src="RICK.jpg.jpeg" alt="Rick"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('Piku.jpg.jpeg')"><img src="Piku.jpg.jpeg" alt="Piku"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('jack.jpg.jpeg')"><img src="jack.jpg.jpeg" alt="Jack"></div>
+                    <div class="opcion-foto" onclick="cambiarFoto('Ari.jpg.jpeg')"><img src="Ari.jpg.jpeg" alt="Ari"></div>
+                </div>
                 
-                <!-- BOTONES DE GOOGLE -->
                 <button onclick="loginGoogle()" style="width: 100%; padding: 10px; margin-top: 15px; background-color: white; color: #333; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px;">
                     <i class="fa-brands fa-google" style="color: #db4a39;"></i> Iniciar sesión con Google
                 </button>
@@ -1037,28 +738,18 @@
                 <button onclick="cerrarSesion()" style="width: 100%; padding: 8px; margin-top: 8px; background-color: #ff4d4d; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;">
                     Cerrar Sesión
                 </button>
-
-            </div> <!-- Fin del menu-perfil -->
+            </div>
         </div>
     </nav>
 
     <!-- SECCIÓN DE INICIO -->
     <section id="inicio" class="seccion">
-        <!-- Imagen para Computadora -->
         <img src="banner.jpg.jpeg" alt="EcoVerse Banner" class="img-computadora">
-        <!-- Imagen para Celular -->
         <img src="telefonodos.jpg.jpeg" alt="EcoVerse Banner Celular" class="img-celular">
         
-        <!-- BOTÓN "COMENZAR" (verde grande) - Lleva a Aprende Jugando -->
         <div class="zona-click zona-comenzar" onclick="mostrarJuego()" title="Comenzar"></div>
-        
-        <!-- BOTÓN "APRENDE" (recuadro verde) - Lleva a ¿Qué es reciclar? -->
         <div class="zona-click zona-aprende" onclick="mostrarReciclar()" title="Aprende"></div>
-        
-        <!-- BOTÓN "JUEGA" (recuadro azul) - Lleva a Aprende Jugando -->
         <div class="zona-click zona-juega" onclick="mostrarJuego()" title="Juega"></div>
-        
-        <!-- BOTÓN "EXPLORA" (recuadro naranja) - Lleva a Datos Curiosos -->
         <div class="zona-click zona-explora" onclick="mostrarDatos()" title="Explora"></div>
     </section>
 
@@ -1336,8 +1027,7 @@
 
             <div class="article-text" style="margin-top: 30px;">
                 <h3><i class="fa-solid fa-hourglass-half"></i> 💡 ¿Cuánto tardan en desaparecer?</h3>
-           
-                
+               
                 <div class="timeline-container">
                     <div class="timeline-item">
                         <div class="timeline-icon">🍎</div>
@@ -1371,34 +1061,23 @@
 
     <!-- SECCIÓN: APRENDE JUGANDO -->
     <section id="aprende-jugando" class="seccion">
-        
-        <!-- CONTENEDOR DE LA PANTALLA DE INICIO DEL JUEGO -->
         <div class="contenedor-mision" id="pantalla-inicio-juego">
-            <!-- Imagen para Computadora -->
             <img src="mision_pc.jpg.jpeg" alt="EcoVerse: La Misión" class="img-computadora">
-            <!-- Imagen para Celular -->
             <img src="mision_cel.jpg.jpeg" alt="EcoVerse: La Misión Celular" class="img-celular">
-            
             <button onclick="iniciarJuego()" class="btn-jugar">▶ ¡Jugar!</button>
         </div>
-
-        <!-- CONTENEDOR DEL JUEGO (Oculto al inicio) -->
         <div id="contenedor-juego">
             <iframe id="iframe-juego" src=""></iframe>
         </div>
-
     </section>
 
-    <!-- SCRIPT PARA CAMBIAR ENTRE SECCIONES Y PERFIL -->
     <script>
         function iniciarJuego() {
             document.getElementById('pantalla-inicio-juego').style.display = 'none';
             document.getElementById('contenedor-juego').style.display = 'block';
             document.getElementById('iframe-juego').src = 'juego.html';
-            document.getElementById('contenedor-juego').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // --- 1. LÓGICA DE NAVEGACIÓN ---
         const btnInicio = document.getElementById('btn-inicio');
         const btnReciclar = document.getElementById('btn-reciclar');
         const btnClasifica = document.getElementById('btn-clasifica');
@@ -1484,7 +1163,6 @@
         btnDatos.addEventListener('click', mostrarDatos);
         btnJuego.addEventListener('click', mostrarJuego);
 
-        // --- 2. LÓGICA DE PERFIL ---
         const avatarPrincipal = document.getElementById('avatar-principal');
         const menuPerfil = document.getElementById('menu-perfil');
         const iconoAvatar = document.getElementById('icono-avatar');
@@ -1556,7 +1234,6 @@
         signOut(auth).then(() => alert("Sesión cerrada"));
       };
 
-      // ESTA ES LA NUEVA FUNCIÓN PARA GUARDAR LOS PUNTOS DEL JUEGO
       window.sumarPuntosJuego = async (cantidad) => {
           if (window.usuarioActual && window.db) {
               const { doc, getDoc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js");
