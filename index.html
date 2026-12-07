@@ -942,7 +942,7 @@
                 <div class="stars">
                     <i class="fa-solid fa-star"></i>
                 </div>
-                <span>Puntos: 0</span>
+                <span id="texto-puntos">Puntos: 0</span>
             </div>
             
             <!-- AVATAR CON MENÚ DESPLEGABLE -->
@@ -1318,18 +1318,26 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: APRENDE JUGANDO -->
-    <section id="aprende-jugando" class="seccion">
-        <!-- Imagen para Computadora -->
-        <img src="bannerjuego.jpg.jpeg" alt="Juego en Proceso" class="img-computadora">
-        <!-- Imagen para Celular -->
-        <img src="telefono.jpg.jpeg" alt="Juego en Proceso Celular" class="img-celular">
+        <!-- SECCIÓN: APRENDE JUGANDO -->
+    <section id="aprende-jugando" class="seccion" style="flex-direction: column; justify-content: flex-start; padding-top: 20px; overflow-y: auto; min-height: 100vh;">
         
-        <!-- BOTÓN "APRENDE" (verde) - Lleva a ¿Qué es reciclar? -->
-        <div class="zona-click zona-aprende" onclick="mostrarReciclar()" title="Aprende"></div>
-        
-        <!-- BOTÓN "EXPLORA" (amarillo/naranja) - Lleva a Datos Curiosos -->
-        <div class="zona-click zona-explora" onclick="mostrarDatos()" title="Explora"></div>
+        <!-- CONTENEDOR DE LA PANTALLA DE INICIO DEL JUEGO -->
+        <div id="pantalla-inicio-juego" style="text-align: center; width: 100%; max-width: 900px; position: relative;">
+            <!-- Aquí va tu imagen. Asegúrate de tenerla subida con este nombre -->
+            <img src="mision.jpg.jpeg" alt="EcoVerse: La Misión" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 4px solid #4cd964;">
+            
+            <!-- Botón flotante para empezar el juego -->
+            <button onclick="iniciarJuego()" style="position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); background-color: #ffd600; color: #1b3a24; font-size: 2rem; font-weight: 900; padding: 15px 40px; border-radius: 50px; border: 4px solid #000; box-shadow: 0 8px 0 #b89b00; cursor: pointer; text-transform: uppercase; transition: all 0.1s; font-family: 'Nunito', sans-serif;">
+                ▶ ¡Jugar!
+            </button>
+        </div>
+
+        <!-- CONTENEDOR DEL JUEGO (Oculto al inicio) -->
+        <div id="contenedor-juego" style="display: none; width: 100%; max-width: 900px; margin-top: 20px; height: calc(100vh - 120px);">
+            <!-- Aquí cargaremos el archivo juego.html -->
+            <iframe id="iframe-juego" src="" style="width: 100%; height: 100%; border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background-color: #eaf6ea;" allow="fullscreen"></iframe>
+        </div>
+
     </section>
 
     <!-- SCRIPT PARA CAMBIAR ENTRE SECCIONES Y PERFIL -->
