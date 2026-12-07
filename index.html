@@ -1324,7 +1324,7 @@
         <!-- CONTENEDOR DE LA PANTALLA DE INICIO DEL JUEGO -->
         <div id="pantalla-inicio-juego" style="text-align: center; width: 100%; max-width: 900px; position: relative;">
             <!-- Aquí va tu imagen. Asegúrate de tenerla subida con este nombre -->
-            <img src="mision.jpg.jpeg" alt="EcoVerse: La Misión" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 4px solid #4cd964;">
+            <img src="mision.jpg" alt="EcoVerse: La Misión" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 4px solid #4cd964;">
             
             <!-- Botón flotante para empezar el juego -->
             <button onclick="iniciarJuego()" style="position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); background-color: #ffd600; color: #1b3a24; font-size: 2rem; font-weight: 900; padding: 15px 40px; border-radius: 50px; border: 4px solid #000; box-shadow: 0 8px 0 #b89b00; cursor: pointer; text-transform: uppercase; transition: all 0.1s; font-family: 'Nunito', sans-serif;">
@@ -1342,6 +1342,12 @@
 
     <!-- SCRIPT PARA CAMBIAR ENTRE SECCIONES Y PERFIL -->
     <script>
+                function iniciarJuego() {
+            document.getElementById('pantalla-inicio-juego').style.display = 'none';
+            document.getElementById('contenedor-juego').style.display = 'block';
+            document.getElementById('iframe-juego').src = 'juego.html';
+            document.getElementById('contenedor-juego').scrollIntoView({ behavior: 'smooth' });
+        }
         // --- 1. LÓGICA DE NAVEGACIÓN ---
         const btnInicio = document.getElementById('btn-inicio');
         const btnReciclar = document.getElementById('btn-reciclar');
