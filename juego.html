@@ -186,7 +186,7 @@
       down(p) { this.bx = p.x; }
     },
 
-    /* ---------- NIVEL 2: Limpieza con manguera (CORREGIDO) ---------- */
+    /* ---------- NIVEL 2: Limpieza con manguera (SIN LÍMITE DE ABAJO) ---------- */
     {
       name: 'Limpieza con Manguera', icon: '🚿', goal: 10,
       desc: 'La basura está cubierta de barro. Mantén presionado sobre ella para limpiarla con la manguera y descubrir qué material es. Cuando quede limpia, sin soltar, arrástrala al contenedor correcto.',
@@ -194,7 +194,7 @@
       tip: 'Los envases sucios o con restos de comida son más difíciles de reciclar. ¡Enjuágalos rápido antes de tirarlos!',
       init() { this.items = []; this.spawn = 0.4; this.pd = false; this.p = { x: -100, y: -100 }; this.drag = null; },
       binRect(i) { return { x: 20 + i * 260, y: H - 95, w: 240, h: 85 }; },
-      // Devuelve el contenedor más cercano si el objeto se suelta en la parte baja de la pantalla
+      // Contenedor más cercano si el objeto se suelta en la parte baja de la pantalla
       binAt(p) {
         if (p.y <= H - 190) return -1;
         let best = 0, bd = 1e9;
@@ -232,7 +232,8 @@
         if (this.drag) { this.drag.x = this.p.x; this.drag.y = this.p.y; }
         for (const it of this.items) {
           if (it !== this.drag) it.y += it.vy * dt;
-          if (it !== this.drag && it.y > H - 120) { it.gone = true; loseLife('¡Cayó al suelo!', it.x, H - 130); }
+          // Ya no hay límite arriba de los contenedores: solo cuenta si sale por completo de la pantalla
+          if (it !== this.drag && it.y > H + 40) { it.gone = true; loseLife('¡Cayó al suelo!', it.x, H - 30); }
         }
         this.items = this.items.filter(it => !it.gone);
       },
@@ -240,8 +241,6 @@
         const g = ctx.createLinearGradient(0, 0, 0, H);
         g.addColorStop(0, '#d7efc4'); g.addColorStop(1, '#b5d99c');
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(0, H - 120); ctx.lineTo(W, H - 120); ctx.stroke(); ctx.setLineDash([]);
         const hot = this.drag ? this.binAt(this.p) : -1;
         BINS.forEach((b, i) => {
           const r = this.binRect(i);
