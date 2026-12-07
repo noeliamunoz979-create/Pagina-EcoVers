@@ -28,7 +28,7 @@
   .rg-press{display:none;border:0;border-radius:12px;background:#e53935;color:#fff;font-weight:800;font-size:18px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #9f1d1a;touch-action:manipulation}
   .rg-press:active{transform:translateY(2px);box-shadow:0 2px 0 #9f1d1a}
 
-  /* --- AJUSTE PARA CELULAR EN VERTICAL (GIRA EL JUEGO 90 GRADOS) --- */
+  /* --- AJUSTE PARA CELULAR EN VERTICAL (GIRA EL JUEGO Y LO HACE MÁS PEQUEÑO) --- */
   @media (max-width: 768px) and (orientation: portrait) {
     body {
       overflow: hidden;
@@ -39,8 +39,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) rotate(90deg);
-      width: 95vh; 
-      max-width: none;
+      width: 90vh; /* Reducido de 95vh a 90vh para que no se corte */
+      max-width: 90vh;
       margin: 0;
       padding: 0;
     }
@@ -225,7 +225,7 @@
         return best;
       },
       itemAt(p) {
-        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (!it.gone && Math.hypot(it.x - p.x, it.y - p.y) < 42) return it; }
+        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (!it.gone && Math.hypot(it.x - p.x, it.y - p.y) < 45) return it; }
         return null;
       },
       cleaned(it) {
@@ -244,7 +244,9 @@
         if (this.pd && !this.drag) {
           const it = this.itemAt(this.p);
           if (it && it.dirt > 0) {
-            it.dirt -= 130 * dt;
+            // Hacemos la limpieza más rápida en móviles
+            const speed = /Mobi|Android/i.test(navigator.userAgent) ? 250 : 130;
+            it.dirt -= speed * dt;
             if (it.dirt <= 0) this.cleaned(it);
           }
         }
@@ -289,7 +291,7 @@
         this.p = p; this.pd = true;
         const it = this.itemAt(p);
         if (!it) return;
-        if (it.dirt > 0) { it.dirt -= 35; if (it.dirt <= 0) this.cleaned(it); }
+        if (it.dirt > 0) { it.dirt -= 45; if (it.dirt <= 0) this.cleaned(it); }
         else { this.drag = it; it.x = p.x; it.y = p.y; }
       },
       move(p) { this.p = p; if (this.drag) { this.drag.x = p.x; this.drag.y = p.y; } },
