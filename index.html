@@ -891,15 +891,21 @@
                 box-shadow: none;
             }
 
-            #aprende-jugando {
-                padding: 10px;
-                min-height: calc(100vh - 80px);
+            /* Ajustes para la sección de aprende jugando en celular */
+            .contenedor-mision img {
+                border-radius: 10px;
+                border-width: 2px;
             }
 
             .btn-jugar {
                 font-size: 1.2rem;
                 padding: 10px 20px;
-                bottom: 15%;
+                bottom: 10%;
+                border-width: 3px;
+            }
+
+            #contenedor-juego {
+                height: 70vh;
             }
 
             /* --- AJUSTE DE ZONAS CLICKEABLES PARA CELULAR --- */
@@ -1208,7 +1214,7 @@
                 <p>Enlaces por si te interece saber mas:</p>
                 <div class="links-container">
                     <a href="https://www.sedema.cdmx.gob.mx/" target="_blank" class="link-btn">SEDEMA - Normativas México</a>
-                    <a href="https://eng.me.go.kr/" target="_blank" class="link-btn">Min. Medio Ambiente Corea del Sur</a>
+                    <a href="https://eng.me.go.kr/" target="_blank" class="link-btn">Ministerio de Medio Ambiente Corea del Sur</a>
                     <a href="https://www.oecd.org/" target="_blank" class="link-btn">OECD - Reportes Globales</a>
                 </div>
             </div>
@@ -1368,7 +1374,11 @@
         
         <!-- CONTENEDOR DE LA PANTALLA DE INICIO DEL JUEGO -->
         <div class="contenedor-mision" id="pantalla-inicio-juego">
-            <img src="mision.jpg" alt="EcoVerse: La Misión">
+            <!-- Imagen para Computadora -->
+            <img src="mision_pc.jpg.jpeg" alt="EcoVerse: La Misión" class="img-computadora">
+            <!-- Imagen para Celular -->
+            <img src="mision_cel.jpg.jpeg" alt="EcoVerse: La Misión Celular" class="img-celular">
+            
             <button onclick="iniciarJuego()" class="btn-jugar">▶ ¡Jugar!</button>
         </div>
 
@@ -1582,10 +1592,8 @@
           if (docSnap.exists()) {
             const datos = docSnap.data();
             
-            // Mostrar puntos en pantalla
             if (textPuntos) textPuntos.innerText = `Puntos: ${datos.puntos || 0}`;
 
-            // Mostrar foto elegida
             if (datos.fotoElegida) {
                 if (fotoPerfil && iconoAvatar) {
                     fotoPerfil.src = datos.fotoElegida;
