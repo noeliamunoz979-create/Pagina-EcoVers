@@ -976,6 +976,17 @@
                     <div class="opcion-foto" onclick="cambiarFoto('Ari.jpg.jpeg')">
                         <img src="Ari.jpg.jpeg" alt="Ari">
                     </div>
+                    </div> <!-- ESTE CIERRE ES EL DE OPCIONES-FOTO -->
+                               <!-- BOTONES DE GOOGLE -->
+                <button onclick="loginGoogle()" style="width: 100%; padding: 10px; margin-top: 15px; background-color: white; color: #333; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fa-brands fa-google" style="color: #db4a39;"></i> Iniciar sesión con Google
+                </button>
+                
+                <button onclick="cerrarSesion()" style="width: 100%; padding: 8px; margin-top: 8px; background-color: #ff4d4d; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;">
+                    Cerrar Sesión
+                </button>
+
+            </div> <!-- Fin del menu-perfil -->
                 </div>
             </div>
         </div>
@@ -1436,4 +1447,79 @@
     </script>
 
 </body>
+        <!-- FIREBASE SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+      import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+      import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+      // Tu configuración de Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyBC4cbFDTi-LwyQEvqHBihpgfLjPqezGqE",
+        authDomain: "ecoverse-20e2c.firebaseapp.com",
+        projectId: "ecoverse-20e2c",
+        storageBucket: "ecoverse-20e2c.firebasestorage.app",
+        messagingSenderId: "874383919886",
+        appId: "1:874383919886:web:b375209f1d720b2b63e55f",
+        measurementId: "G-52ZS9894HF"
+      };
+
+      // Inicializar Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
+
+      // Hacer las funciones globales para que los botones HTML las reconozcan
+      window.loginGoogle = async () => {
+        try {
+          const result = await signInWithPopup(auth, provider);
+          alert(`¡Bienvenido, ${result.user.displayName}!`);
+        } catch (error) {
+          console.error("Error al iniciar sesión:", error.message);
+          alert("Error al iniciar sesión. Revisa que el dominio esté autorizado en Firebase.");
+        }
+      };
+
+      window.cerrarSesion = () => {
+        signOut(auth).then(() => alert("Sesión cerrada"));
+      };
+
+      // Escuchar si el usuario ya inició sesión
+      onAuthStateChanged(auth, async (user) => {
+        const fotoPerfil = document.getElementById('foto-perfil');
+        const iconoAvatar = document.getElementById('icono-avatar');
+        
+        if (user) {
+          // Usuario logueado: mostrar su foto de Google
+          if (fotoPerfil && iconoAvatar) {
+            fotoPerfil.src = user.photoURL;
+            fotoPerfil.style.display = 'block';
+            iconoAvatar.style.display = 'none';
+          }
+
+          // Leer o guardar datos en Firestore
+          const docRef = doc(db, "usuarios", user.uid);
+          const docSnap = await getDoc(docRef);
+          
+          if (docSnap.exists()) {
+            console.log("Datos cargados:", docSnap.data());
+          } else {
+            // Si es nuevo, guardar sus datos con 0 puntos
+            await setDoc(docRef, {
+              nombre: user.displayName,
+              correo: user.email,
+              puntos: 0
+            });
+            console.log("Usuario registrado en la base de datos");
+          }
+        } else {
+          // Usuario no logueado: mostrar ícono por defecto
+          if (fotoPerfil && iconoAvatar) {
+            fotoPerfil.style.display = 'none';
+            iconoAvatar.style.display = 'block';
+          }
+        }
+      });
+    </script>
 </html>
