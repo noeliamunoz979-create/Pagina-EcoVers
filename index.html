@@ -1500,14 +1500,29 @@
         const fotoPerfil = document.getElementById('foto-perfil');
         const iconoAvatar = document.getElementById('icono-avatar');
         
-        if (user) {
-          // Usuario logueado: mostrar su foto de Google
-          if (fotoPerfil && iconoAvatar) {
-            fotoPerfil.src = user.photoURL;
-            fotoPerfil.style.display = 'block';
-            iconoAvatar.style.display = 'none';
-          }
-
+                 // 1. Leer o guardar datos en Firestore
+          const docRef = doc(db, "usuarios", user.uid);
+          const docSnap = await getDoc(docRef);
+          
+          if (docSnap.exists()) {
+            const datos = docSnap.data();
+            // Si el usuario ya había elegido una foto antes, mostramos ESA
+            if (datos.fotoElegida) {
+                if (fotoPerfil && iconoAvatar) {
+                    fotoPerfil.src = datos.fotoElegida;
+                    fotoPerfil.style.display = 'block';
+                    iconoAvatar.style.display = 'none';
+                }
+            } else {
+                // Si no ha elegido foto, mostramos la de Google
+                if (fotoPerfil && iconoAvatar) {
+                    fotoPerfil.src = user.photoURL;
+                    fotoPerfil.style.display = 'block';
+                    iconoAvatar.style.display = 'none';
+                }
+            }
+          } else {
+              
           // Leer o guardar datos en Firestore
           const docRef = doc(db, "usuarios", user.uid);
           const docSnap = await getDoc(docRef);
