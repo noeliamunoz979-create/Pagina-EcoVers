@@ -186,17 +186,34 @@
       down(p) { this.bx = p.x; }
     },
 
-    /* ---------- NIVEL 2: Limpieza con manguera ---------- */
+    /* ---------- NIVEL 2: Limpieza con manguera (CORREGIDO) ---------- */
     {
       name: 'Limpieza con Manguera', icon: '🚿', goal: 10,
-      desc: 'La basura está cubierta de barro. Mantén presionado sobre ella para limpiarla con la manguera y descubrir qué material es. Luego arrástrala al contenedor correcto.',
-      hint: '🖱️ Mantén presionado para limpiar · luego arrastra al contenedor',
+      desc: 'La basura está cubierta de barro. Mantén presionado sobre ella para limpiarla con la manguera y descubrir qué material es. Cuando quede limpia, sin soltar, arrástrala al contenedor correcto.',
+      hint: '🖱️ Mantén presionado para limpiar · sin soltar, arrastra al contenedor',
       tip: 'Los envases sucios o con restos de comida son más difíciles de reciclar. ¡Enjuágalos rápido antes de tirarlos!',
       init() { this.items = []; this.spawn = 0.4; this.pd = false; this.p = { x: -100, y: -100 }; this.drag = null; },
       binRect(i) { return { x: 20 + i * 260, y: H - 95, w: 240, h: 85 }; },
+      // Devuelve el contenedor más cercano si el objeto se suelta en la parte baja de la pantalla
+      binAt(p) {
+        if (p.y <= H - 190) return -1;
+        let best = 0, bd = 1e9;
+        BINS.forEach((b, i) => {
+          const r = this.binRect(i);
+          const d = Math.abs(p.x - (r.x + r.w / 2));
+          if (d < bd) { bd = d; best = i; }
+        });
+        return best;
+      },
       itemAt(p) {
-        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (Math.hypot(it.x - p.x, it.y - p.y) < 38) return it; }
+        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (Math.hypot(it.x - p.x, it.y - p.y) < 42) return it; }
         return null;
+      },
+      // Al quedar limpio, el objeto se pega al dedo/mouse para arrastrarlo sin soltar
+      cleaned(it) {
+        it.dirt = 0;
+        addFx(it.x, it.y - 40, '¡' + TYPES[it.type].nombre + '!', '#0277bd');
+        if (this.pd && !this.drag) this.drag = it;
       },
       update(dt) {
         this.spawn -= dt;
@@ -209,9 +226,10 @@
           const it = this.itemAt(this.p);
           if (it && it.dirt > 0) {
             it.dirt -= 130 * dt;
-            if (it.dirt <= 0) { it.dirt = 0; addFx(it.x, it.y - 40, '¡' + TYPES[it.type].nombre + '!', '#0277bd'); }
+            if (it.dirt <= 0) this.cleaned(it);
           }
         }
+        if (this.drag) { this.drag.x = this.p.x; this.drag.y = this.p.y; }
         for (const it of this.items) {
           if (it !== this.drag) it.y += it.vy * dt;
           if (it !== this.drag && it.y > H - 120) { it.gone = true; loseLife('¡Cayó al suelo!', it.x, H - 130); }
@@ -224,10 +242,11 @@
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(0, H - 120); ctx.lineTo(W, H - 120); ctx.stroke(); ctx.setLineDash([]);
+        const hot = this.drag ? this.binAt(this.p) : -1;
         BINS.forEach((b, i) => {
           const r = this.binRect(i);
           rr(r.x, r.y, r.w, r.h, 14); ctx.fillStyle = b.color; ctx.fill();
-          if (this.drag && this.p.x > r.x && this.p.x < r.x + r.w && this.p.y > H - 140) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke(); }
+          if (i === hot) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke(); }
           ctx.fillStyle = b.tc; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = 'bold 22px system-ui,sans-serif'; ctx.fillText('♻️ ' + b.name, r.x + r.w / 2, r.y + 30);
           ctx.font = '16px system-ui,sans-serif'; ctx.fillText(b.sub, r.x + r.w / 2, r.y + 58);
@@ -252,7 +271,7 @@
         this.p = p; this.pd = true;
         const it = this.itemAt(p);
         if (!it) return;
-        if (it.dirt > 0) { it.dirt -= 35; if (it.dirt <= 0) { it.dirt = 0; addFx(it.x, it.y - 40, '¡' + TYPES[it.type].nombre + '!', '#0277bd'); } }
+        if (it.dirt > 0) { it.dirt -= 35; if (it.dirt <= 0) this.cleaned(it); }
         else { this.drag = it; it.x = p.x; it.y = p.y; }
       },
       move(p) { this.p = p; if (this.drag) { this.drag.x = p.x; this.drag.y = p.y; } },
@@ -260,13 +279,11 @@
         this.pd = false;
         const it = this.drag; this.drag = null;
         if (!it) return;
-        if (p.y > H - 140) {
-          const bi = BINS.findIndex((b, i) => { const r = this.binRect(i); return p.x >= r.x && p.x <= r.x + r.w; });
-          if (bi >= 0) {
-            it.gone = true;
-            if (BINS[bi].accept.indexOf(it.type) >= 0) gain(it.x, H - 130);
-            else loseLife('¡Ese va en otro contenedor!', it.x, H - 130);
-          }
+        const bi = this.binAt(p);
+        if (bi >= 0) {
+          it.gone = true;
+          if (BINS[bi].accept.indexOf(it.type) >= 0) gain(it.x, H - 130);
+          else loseLife('¡Ese va en otro contenedor!', it.x, H - 130);
         }
       }
     },
