@@ -1437,7 +1437,7 @@
             }
         });
 
-       function cambiarFoto(rutaImagen) {
+        function cambiarFoto(rutaImagen) {
             iconoAvatar.style.display = 'none';
             fotoPerfil.src = rutaImagen;
             fotoPerfil.style.display = 'block';
@@ -1463,7 +1463,6 @@
       import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
       import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 
-      // Tu configuración de Firebase
       const firebaseConfig = {
         apiKey: "AIzaSyBC4cbFDTi-LwyQEvqHBihpgfLjPqezGqE",
         authDomain: "ecoverse-20e2c.firebaseapp.com",
@@ -1474,13 +1473,11 @@
         measurementId: "G-52ZS9894HF"
       };
 
-      // Inicializar Firebase
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app);
       const provider = new GoogleAuthProvider();
 
-      // Hacer las funciones globales para que los botones HTML las reconozcan
       window.loginGoogle = async () => {
         try {
           const result = await signInWithPopup(auth, provider);
@@ -1495,7 +1492,6 @@
         signOut(auth).then(() => alert("Sesión cerrada"));
       };
 
-      // Escuchar si el usuario ya inició sesión
       onAuthStateChanged(auth, async (user) => {
         window.usuarioActual = user;
         window.db = db;
@@ -1504,13 +1500,11 @@
         const iconoAvatar = document.getElementById('icono-avatar');
         
         if (user) {
-          // 1. Leer o guardar datos en Firestore
           const docRef = doc(db, "usuarios", user.uid);
           const docSnap = await getDoc(docRef);
           
           if (docSnap.exists()) {
             const datos = docSnap.data();
-            // Si el usuario ya había elegido una foto antes, mostramos ESA
             if (datos.fotoElegida) {
                 if (fotoPerfil && iconoAvatar) {
                     fotoPerfil.src = datos.fotoElegida;
@@ -1518,7 +1512,6 @@
                     iconoAvatar.style.display = 'none';
                 }
             } else {
-                // Si no ha elegido foto, mostramos la de Google
                 if (fotoPerfil && iconoAvatar) {
                     fotoPerfil.src = user.photoURL;
                     fotoPerfil.style.display = 'block';
@@ -1526,13 +1519,11 @@
                 }
             }
           } else {
-            // Si es nuevo, guardar sus datos con 0 puntos
             await setDoc(docRef, {
               nombre: user.displayName,
               correo: user.email,
               puntos: 0
             });
-            // Y le ponemos la foto de Google por defecto
             if (fotoPerfil && iconoAvatar) {
                 fotoPerfil.src = user.photoURL;
                 fotoPerfil.style.display = 'block';
@@ -1540,7 +1531,6 @@
             }
           }
         } else {
-          // Usuario no logueado: mostrar ícono por defecto
           if (fotoPerfil && iconoAvatar) {
             fotoPerfil.style.display = 'none';
             iconoAvatar.style.display = 'block';
