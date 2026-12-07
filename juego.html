@@ -186,7 +186,7 @@
       down(p) { this.bx = p.x; }
     },
 
-    /* ---------- NIVEL 2: Limpieza con manguera (SIN LÍMITE DE ABAJO) ---------- */
+    /* ---------- NIVEL 2: Limpieza con manguera ---------- */
     {
       name: 'Limpieza con Manguera', icon: '🚿', goal: 10,
       desc: 'La basura está cubierta de barro. Mantén presionado sobre ella para limpiarla con la manguera y descubrir qué material es. Cuando quede limpia, sin soltar, arrástrala al contenedor correcto.',
@@ -194,7 +194,6 @@
       tip: 'Los envases sucios o con restos de comida son más difíciles de reciclar. ¡Enjuágalos rápido antes de tirarlos!',
       init() { this.items = []; this.spawn = 0.4; this.pd = false; this.p = { x: -100, y: -100 }; this.drag = null; },
       binRect(i) { return { x: 20 + i * 260, y: H - 95, w: 240, h: 85 }; },
-      // Contenedor más cercano si el objeto se suelta en la parte baja de la pantalla
       binAt(p) {
         if (p.y <= H - 190) return -1;
         let best = 0, bd = 1e9;
@@ -206,16 +205,17 @@
         return best;
       },
       itemAt(p) {
-        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (Math.hypot(it.x - p.x, it.y - p.y) < 42) return it; }
+        for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (!it.gone && Math.hypot(it.x - p.x, it.y - p.y) < 42) return it; }
         return null;
       },
-      // Al quedar limpio, el objeto se pega al dedo/mouse para arrastrarlo sin soltar
       cleaned(it) {
         it.dirt = 0;
         addFx(it.x, it.y - 40, '¡' + TYPES[it.type].nombre + '!', '#0277bd');
         if (this.pd && !this.drag) this.drag = it;
       },
       update(dt) {
+        // Quitar primero lo ya resuelto, para que nunca cuente como "caído"
+        this.items = this.items.filter(it => !it.gone);
         this.spawn -= dt;
         if (this.spawn <= 0 && this.items.length < 4) {
           this.spawn = 2.4;
@@ -231,9 +231,10 @@
         }
         if (this.drag) { this.drag.x = this.p.x; this.drag.y = this.p.y; }
         for (const it of this.items) {
-          if (it !== this.drag) it.y += it.vy * dt;
-          // Ya no hay límite arriba de los contenedores: solo cuenta si sale por completo de la pantalla
-          if (it !== this.drag && it.y > H + 40) { it.gone = true; loseLife('¡Cayó al suelo!', it.x, H - 30); }
+          if (it === this.drag) continue;
+          it.y += it.vy * dt;
+          // Solo cuenta como caído si sale por completo de la pantalla
+          if (it.y > H + 40) { it.gone = true; loseLife('¡Cayó al suelo!', it.x, H - 30); }
         }
         this.items = this.items.filter(it => !it.gone);
       },
