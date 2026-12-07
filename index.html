@@ -1438,12 +1438,20 @@
             }
         });
 
-        function cambiarFoto(rutaImagen) {
-            iconoAvatar.style.display = 'none';
-            fotoPerfil.src = rutaImagen;
-            fotoPerfil.style.display = 'block';
-            menuPerfil.classList.remove('visible');
-        }
+       function cambiarFoto(rutaImagen) {
+    iconoAvatar.style.display = 'none';
+    fotoPerfil.src = rutaImagen;
+    fotoPerfil.style.display = 'block';
+    menuPerfil.classList.remove('visible');
+
+    if (window.usuarioActual) {
+        import("https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js").then(({ doc, updateDoc }) => {
+            updateDoc(doc(window.db, "usuarios", window.usuarioActual.uid), {
+                fotoElegida: rutaImagen
+            });
+        });
+    }
+}
     </script>
 
 </body>
@@ -1487,6 +1495,8 @@
 
       // Escuchar si el usuario ya inició sesión
       onAuthStateChanged(auth, async (user) => {
+        window.usuarioActual = user;
+        window.db = db;
         const fotoPerfil = document.getElementById('foto-perfil');
         const iconoAvatar = document.getElementById('icono-avatar');
         
