@@ -28,22 +28,17 @@
   .rg-press{display:none;border:0;border-radius:12px;background:#e53935;color:#fff;font-weight:800;font-size:18px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #9f1d1a;touch-action:manipulation}
   .rg-press:active{transform:translateY(2px);box-shadow:0 2px 0 #9f1d1a}
 
-  /* --- AJUSTE PARA CELULAR EN VERTICAL (GIRA EL JUEGO Y LO HACE MÁS PEQUEÑO) --- */
-  @media (max-width: 768px) and (orientation: portrait) {
-    body {
-      overflow: hidden;
-      background: #1b3a24;
-    }
+  /* --- AJUSTE PARA CELULAR: Se adapta al ancho sin girar la pantalla --- */
+  @media (max-width: 768px) {
     .rg-wrap {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(90deg);
-      width: 90vh; /* Reducido de 95vh a 90vh para que no se corte */
-      max-width: 90vh;
-      margin: 0;
+      margin: 10px auto;
       padding: 0;
+      width: 98%;
     }
+    .rg-hud { font-size: 12px; padding: 4px 8px; }
+    .rg-foot { font-size: 12px; padding: 4px 8px; }
+    .rg-overlay h2 { font-size: 20px; }
+    .rg-overlay p { font-size: 14px; }
   }
 </style>
 
@@ -80,7 +75,6 @@
   const pressBtn = root.querySelector('.rg-press');
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
-  /* ---------- utilidades ---------- */
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -104,7 +98,6 @@
     ctx.fillText(text, x, y);
   }
 
-  /* ---------- tipos de residuos ---------- */
   const TYPES = {
     plastico: { nombre: 'Plástico', color: '#f5c400', tc: '#222', items: ['🥤', '🧴', '🍼', '🛍️'] },
     papel:    { nombre: 'Papel',    color: '#2f7fd6', tc: '#fff', items: ['📰', '📄', '✉️'] },
@@ -113,7 +106,6 @@
     organico: { nombre: 'Orgánico', color: '#8d6e63', tc: '#fff', items: ['🍌', '🍎', '🍂'] }
   };
 
-  /* ---------- estado general ---------- */
   const state = { level: 0, score: 0, lives: MAX_LIVES, progress: 0, running: false, levelStartScore: 0 };
   let L = null;
   let fx = [];
@@ -144,11 +136,9 @@
     addFx(x, y, '+' + pts, '#2e7d32');
     hudUpdate();
 
-    // --- ENVIAR PUNTOS A FIREBASE ---
     if (window.parent && window.parent.sumarPuntosJuego) {
         window.parent.sumarPuntosJuego(pts);
     }
-    // --------------------------------
 
     if (state.progress >= L.goal) levelComplete();
   }
@@ -209,8 +199,8 @@
     },
     {
       name: 'Limpieza con Manguera', icon: '🚿', goal: 10,
-      desc: 'La basura está cubierta de barro. Mantén presionado sobre ella para limpiarla con la manguera y descubrir qué material es. Cuando quede limpia, sin soltar, arrástrala al contenedor correcto.',
-      hint: '🖱️ Mantén presionado para limpiar · sin soltar, arrastra al contenedor',
+      desc: 'La basura está cubierta de barro. Haz clic o toca la basura para limpiarla con la manguera. Luego arrástrala al contenedor correcto.',
+      hint: '🖱️ Toca para limpiar · arrastra al contenedor',
       tip: 'Los envases sucios o con restos de comida son más difíciles de reciclar. ¡Enjuágalos rápido antes de tirarlos!',
       init() { this.items = []; this.spawn = 0.4; this.pd = false; this.p = { x: -100, y: -100 }; this.drag = null; },
       binRect(i) { return { x: 20 + i * 260, y: H - 95, w: 240, h: 85 }; },
@@ -244,7 +234,6 @@
         if (this.pd && !this.drag) {
           const it = this.itemAt(this.p);
           if (it && it.dirt > 0) {
-            // Hacemos la limpieza más rápida en móviles
             const speed = /Mobi|Android/i.test(navigator.userAgent) ? 250 : 130;
             it.dirt -= speed * dt;
             if (it.dirt <= 0) this.cleaned(it);
@@ -291,8 +280,12 @@
         this.p = p; this.pd = true;
         const it = this.itemAt(p);
         if (!it) return;
-        if (it.dirt > 0) { it.dirt -= 45; if (it.dirt <= 0) this.cleaned(it); }
-        else { this.drag = it; it.x = p.x; it.y = p.y; }
+        if (it.dirt > 0) { 
+            it.dirt = 0; 
+            this.cleaned(it); 
+        } else { 
+            this.drag = it; it.x = p.x; it.y = p.y; 
+        }
       },
       move(p) { this.p = p; if (this.drag) { this.drag.x = p.x; this.drag.y = p.y; } },
       up(p) {
