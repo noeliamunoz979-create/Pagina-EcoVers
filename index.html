@@ -369,22 +369,73 @@
             height: 12%;
         }
 
+        /* --- SECCIÓN APRENDE JUGANDO --- */
         #aprende-jugando {
             display: flex;
-            height: calc(100vh - 100px);
-            padding: 0 20px;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            min-height: calc(100vh - 100px);
+            padding: 20px;
             position: relative;
         }
 
-        #aprende-jugando img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+        .contenedor-mision {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contenedor-mision img {
+            width: 100%;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 3px solid #4cd964;
+            border: 4px solid #4cd964;
+            display: block;
+        }
+
+        .btn-jugar {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ffd600;
+            color: #1b3a24;
+            font-size: 2rem;
+            font-weight: 900;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 4px solid #000;
+            box-shadow: 0 8px 0 #b89b00;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.1s;
+            font-family: 'Nunito', sans-serif;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .btn-jugar:active {
+            transform: translateX(-50%) translateY(4px);
+            box-shadow: 0 4px 0 #b89b00;
+        }
+
+        #contenedor-juego {
+            display: none; 
+            width: 100%; 
+            max-width: 900px; 
+            height: 80vh;
+            margin-top: 20px;
+        }
+
+        #iframe-juego {
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            background-color: #eaf6ea;
         }
 
         .content-section {
@@ -680,8 +731,6 @@
             .article-text { padding: 20px; }
             #inicio { height: auto; padding: 20px; }
             #inicio img { max-height: 70vh; }
-            #aprende-jugando { height: auto; padding: 20px; }
-            #aprende-jugando img { max-height: 70vh; }
             
             .tabla-comparativa th, .tabla-comparativa td {
                 padding: 8px;
@@ -843,23 +892,19 @@
             }
 
             #aprende-jugando {
-                padding: 0;
-                height: calc(100vh - 80px);
+                padding: 10px;
+                min-height: calc(100vh - 80px);
             }
-            #aprende-jugando img {
-                max-height: 100%;
-                width: 100%;
-                object-fit: cover;
-                border-radius: 0;
-                box-shadow: none;
-                border: none;
+
+            .btn-jugar {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+                bottom: 15%;
             }
 
             /* --- AJUSTE DE ZONAS CLICKEABLES PARA CELULAR --- */
-            /* Basado en la imagen telefonodos.jpg.jpeg que muestra los botones en la parte inferior */
 
             /* Botón "COMENZAR" (verde grande) -> Aprende Jugando */
-            /* Está en el centro-izquierda, más arriba que los recuadros */
             .zona-comenzar {
                 bottom: 42%;
                 left: 8%;
@@ -1318,36 +1363,31 @@
         </div>
     </section>
 
-        <!-- SECCIÓN: APRENDE JUGANDO -->
-    <section id="aprende-jugando" class="seccion" style="flex-direction: column; justify-content: flex-start; padding-top: 20px; overflow-y: auto; min-height: 100vh;">
+    <!-- SECCIÓN: APRENDE JUGANDO -->
+    <section id="aprende-jugando" class="seccion">
         
         <!-- CONTENEDOR DE LA PANTALLA DE INICIO DEL JUEGO -->
-        <div id="pantalla-inicio-juego" style="text-align: center; width: 100%; max-width: 900px; position: relative;">
-            <!-- Aquí va tu imagen. Asegúrate de tenerla subida con este nombre -->
-            <img src="mision.jpg" alt="EcoVerse: La Misión" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 4px solid #4cd964;">
-            
-            <!-- Botón flotante para empezar el juego -->
-            <button onclick="iniciarJuego()" style="position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); background-color: #ffd600; color: #1b3a24; font-size: 2rem; font-weight: 900; padding: 15px 40px; border-radius: 50px; border: 4px solid #000; box-shadow: 0 8px 0 #b89b00; cursor: pointer; text-transform: uppercase; transition: all 0.1s; font-family: 'Nunito', sans-serif;">
-                ▶ ¡Jugar!
-            </button>
+        <div class="contenedor-mision" id="pantalla-inicio-juego">
+            <img src="mision.jpg" alt="EcoVerse: La Misión">
+            <button onclick="iniciarJuego()" class="btn-jugar">▶ ¡Jugar!</button>
         </div>
 
         <!-- CONTENEDOR DEL JUEGO (Oculto al inicio) -->
-        <div id="contenedor-juego" style="display: none; width: 100%; max-width: 900px; margin-top: 20px; height: calc(100vh - 120px);">
-            <!-- Aquí cargaremos el archivo juego.html -->
-            <iframe id="iframe-juego" src="" style="width: 100%; height: 100%; border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background-color: #eaf6ea;" allow="fullscreen"></iframe>
+        <div id="contenedor-juego">
+            <iframe id="iframe-juego" src=""></iframe>
         </div>
 
     </section>
 
     <!-- SCRIPT PARA CAMBIAR ENTRE SECCIONES Y PERFIL -->
     <script>
-                function iniciarJuego() {
+        function iniciarJuego() {
             document.getElementById('pantalla-inicio-juego').style.display = 'none';
             document.getElementById('contenedor-juego').style.display = 'block';
             document.getElementById('iframe-juego').src = 'juego.html';
             document.getElementById('contenedor-juego').scrollIntoView({ behavior: 'smooth' });
         }
+
         // --- 1. LÓGICA DE NAVEGACIÓN ---
         const btnInicio = document.getElementById('btn-inicio');
         const btnReciclar = document.getElementById('btn-reciclar');
@@ -1506,12 +1546,34 @@
         signOut(auth).then(() => alert("Sesión cerrada"));
       };
 
+      // ESTA ES LA NUEVA FUNCIÓN PARA GUARDAR LOS PUNTOS DEL JUEGO
+      window.sumarPuntosJuego = async (cantidad) => {
+          if (window.usuarioActual && window.db) {
+              const { doc, getDoc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js");
+              const docRef = doc(window.db, "usuarios", window.usuarioActual.uid);
+              const docSnap = await getDoc(docRef);
+              
+              if (docSnap.exists()) {
+                  let puntosActuales = docSnap.data().puntos || 0;
+                  let nuevosPuntos = puntosActuales + cantidad;
+                  
+                  await updateDoc(docRef, { puntos: nuevosPuntos });
+                  
+                  const textPuntos = document.getElementById('texto-puntos');
+                  if (textPuntos) {
+                      textPuntos.innerText = `Puntos: ${nuevosPuntos}`;
+                  }
+              }
+          }
+      };
+
       onAuthStateChanged(auth, async (user) => {
         window.usuarioActual = user;
         window.db = db;
         
         const fotoPerfil = document.getElementById('foto-perfil');
         const iconoAvatar = document.getElementById('icono-avatar');
+        const textPuntos = document.getElementById('texto-puntos');
         
         if (user) {
           const docRef = doc(db, "usuarios", user.uid);
@@ -1519,6 +1581,11 @@
           
           if (docSnap.exists()) {
             const datos = docSnap.data();
+            
+            // Mostrar puntos en pantalla
+            if (textPuntos) textPuntos.innerText = `Puntos: ${datos.puntos || 0}`;
+
+            // Mostrar foto elegida
             if (datos.fotoElegida) {
                 if (fotoPerfil && iconoAvatar) {
                     fotoPerfil.src = datos.fotoElegida;
@@ -1543,12 +1610,14 @@
                 fotoPerfil.style.display = 'block';
                 iconoAvatar.style.display = 'none';
             }
+            if (textPuntos) textPuntos.innerText = `Puntos: 0`;
           }
         } else {
           if (fotoPerfil && iconoAvatar) {
             fotoPerfil.style.display = 'none';
             iconoAvatar.style.display = 'block';
           }
+          if (textPuntos) textPuntos.innerText = `Puntos: 0`;
         }
       });
     </script>
